@@ -620,6 +620,12 @@ const patchCounterBadges = pi => {
 };
 
 export default function statusLineStyle(pi) {
+	// omp >= 19 no longer exports SEGMENTS / StatusLineComponent from its package root; without
+	// them nothing here can render, so skip the polling too instead of failing the load.
+	if (!pi.pi?.SEGMENTS?.path) {
+		return;
+	}
+
 	registerProviderUsage(pi);
 	registerGitDivergence(pi);
 	patchPathSegment(pi);
